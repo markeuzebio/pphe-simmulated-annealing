@@ -12,11 +12,17 @@ struct Evento {
     int duplas = -1;    // nº de aulas geminadas (duplas) desejado; -1 = sem preferência
 };
 
-// Pesos das medidas de qualidade, lidos da própria instância.
+// Pesos da função de avaliação.
 struct Pesos {
+    // Qualidade (h): lidos da própria instância.
     int dias = 0;       // professor indo à escola em nº de dias diferente do desejado
     int janelas = 0;    // janelas na agenda do professor
     int duplas = 0;     // aulas geminadas não atendidas
+
+    // Inviabilidade (g): a instância só diz "obrigatória", sem peso útil.
+    // Usamos os valores do artigo (PS e PL), bem maiores que os de qualidade.
+    int choque = 40;    // turma com dois professores no mesmo horário
+    int limite = 25;    // matéria da turma com mais de um bloco no dia (quebra ou mais de 2 aulas)
 };
 
 struct Instancia {
@@ -33,6 +39,7 @@ struct Instancia {
     std::vector<std::string> nomeTurma;
 
     std::vector<Evento> eventos;
+    std::vector<std::vector<int>> eventoDe;   // eventoDe[p][c] = índice do evento (prof p, turma c), ou -1
 
     std::vector<int> diasProf;    // nº exato de dias que cada professor deve ir à escola
     std::vector<int> cargaProf;   // total de aulas semanais de cada professor

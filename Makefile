@@ -4,16 +4,13 @@ DEPFLAGS := -MMD -MP
 
 SRC_DIR := src
 OBJ_DIR := bin/obj
-BIN     := pphe
+BIN     := bin/pphe
 
 SRCS := $(wildcard $(SRC_DIR)/*.cpp)
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
-# Instancia default usada para depuração
-INST ?= ./instances/BrazilInstance1.xml
-
-.PHONY: all run clean
+.PHONY: all run teste clean
 
 all: $(BIN)
 
@@ -32,8 +29,15 @@ $(OBJ_DIR):
 run: $(BIN)
 	./$(BIN) $(INST)
 
+# Testes da função de avaliação (casos pequenos, conferidos à mão)
+teste: bin/teste_avaliacao
+	./bin/teste_avaliacao
+
+bin/teste_avaliacao: teste/teste_avaliacao.cpp $(filter-out $(OBJ_DIR)/main.o,$(OBJS))
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
 clean:
-	rm -rf $(OBJ_DIR) $(BIN)
+	rm -rf $(OBJ_DIR) $(BIN) bin/teste_avaliacao
 
 # Recompila automaticamente quando um .hpp muda
 -include $(DEPS)

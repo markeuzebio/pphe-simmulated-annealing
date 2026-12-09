@@ -75,6 +75,15 @@ Instancia carregarInstancia(const std::string& arquivo) {
         I.eventos.push_back(ev);
     }
 
+    // Índice (professor, turma) -> evento. Cada par deve ter no máximo um evento,
+    // pois a célula M[p][t] da solução só guarda a turma, não o evento.
+    I.eventoDe.assign(I.nProf, std::vector<int>(I.nTurmas, -1));
+    for (int e = 0; e < static_cast<int>(I.eventos.size()); ++e) {
+        int& slot = I.eventoDe[I.eventos[e].prof][I.eventos[e].turma];
+        if (slot >= 0) throw std::runtime_error("Dois eventos para o mesmo professor e turma: " + I.eventos[e].id);
+        slot = e;
+    }
+
     // ---------- Restrições ----------
     I.diasProf.assign(I.nProf, -1);
     for (const NoXML& c : inst.exigir("Constraints").filhos) {
