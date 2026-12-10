@@ -1,15 +1,32 @@
 #include <iostream>
+#include <random>
+#include <string>
 
+#include "avaliacao.hpp"
+#include "grasp.hpp"
 #include "instancia.hpp"
+#include "solucao.hpp"
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cerr << "Uso: " << argv[0] << " <instancia.xml>\n";
+        std::cerr << "Uso: " << argv[0] << " <instancia.xml> [alpha=0.2] [semente=1]\n";
         return 1;
     }
     try {
         Instancia I = carregarInstancia(argv[1]);
-        imprimirResumo(I);
+        double alpha = argc > 2 ? std::stod(argv[2]) : 0.2;
+        unsigned semente = argc > 3 ? static_cast<unsigned>(std::stoul(argv[3])) : 1;
+
+        std::cout << I.nome << ": " << I.nProf << " professores, " << I.nTurmas
+                  << " turmas, " << I.eventos.size() << " eventos\n"
+                  << "GRASP (construção): alpha=" << alpha << " semente=" << semente << "\n\n";
+
+        std::mt19937 rng(semente);
+        Solucao S = construirGRASP(I, alpha, rng);
+
+        imprimirQuadro(I, S);
+        std::cout << "\nconsistente: " << (solucaoConsistente(I, S) ? "SIM" : "NÃO") << "\n";
+        imprimirAvaliacao(avaliar(I, S));
     } catch (const std::exception& e) {
         std::cerr << "Erro: " << e.what() << "\n";
         return 1;
