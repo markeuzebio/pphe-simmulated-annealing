@@ -25,9 +25,9 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
-# Uso: make run INST=caminho/da/instancia.xml
+# Uso: make run INST=caminho/da/instancia.xml [ALFA=0.2] [SEMENTE=1]
 run: $(BIN)
-	./$(BIN) $(INST)
+	./$(BIN) $(INST) $(ALFA) $(SEMENTE)
 
 # Testes da função de avaliação (casos pequenos, conferidos à mão)
 teste: bin/teste_avaliacao
