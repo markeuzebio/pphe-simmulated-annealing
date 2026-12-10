@@ -2,6 +2,7 @@
 #include <random>
 #include <string>
 
+#include "aleatoria.hpp"
 #include "avaliacao.hpp"
 #include "grasp.hpp"
 #include "instancia.hpp"
@@ -19,14 +20,18 @@ int main(int argc, char** argv) {
 
         std::cout << I.nome << ": " << I.nProf << " professores, " << I.nTurmas
                   << " turmas, " << I.eventos.size() << " eventos\n"
-                  << "GRASP (construção): alpha=" << alpha << " semente=" << semente << "\n\n";
+                  << "alpha=" << alpha << " semente=" << semente << "\n\n";
 
         std::mt19937 rng(semente);
-        Solucao S = construirGRASP(I, alpha, rng);
 
-        imprimirQuadro(I, S);
-        std::cout << "\nconsistente: " << (solucaoConsistente(I, S) ? "SIM" : "NÃO") << "\n";
-        imprimirAvaliacao(avaliar(I, S));
+        Solucao A = solucaoAleatoria(I, rng);
+        std::cout << "Solução aleatória (consistente: " << (solucaoConsistente(I, A) ? "sim" : "NÃO") << ")\n";
+        imprimirAvaliacao(avaliar(I, A));
+
+        Solucao G = construirGRASP(I, alpha, rng);
+        std::cout << "\nSolução GRASP (consistente: " << (solucaoConsistente(I, G) ? "sim" : "NÃO") << ")\n";
+        imprimirQuadro(I, G);
+        imprimirAvaliacao(avaliar(I, G));
     } catch (const std::exception& e) {
         std::cerr << "Erro: " << e.what() << "\n";
         return 1;
