@@ -29,15 +29,17 @@ $(OBJ_DIR):
 run: $(BIN)
 	./$(BIN) $(INST) $(ALFA) $(SEMENTE)
 
-# Testes da função de avaliação (casos pequenos, conferidos à mão)
-teste: bin/teste_avaliacao
-	./bin/teste_avaliacao
+# Testes: cada arquivo teste/xxx.cpp vira bin/xxx e é executado por "make teste"
+TESTES := $(patsubst teste/%.cpp,bin/%,$(wildcard teste/*.cpp))
 
-bin/teste_avaliacao: teste/teste_avaliacao.cpp $(filter-out $(OBJ_DIR)/main.o,$(OBJS))
+teste: $(TESTES)
+	@for t in $(TESTES); do echo "== $$t"; ./$$t || exit 1; done
+
+$(TESTES): bin/%: teste/%.cpp $(filter-out $(OBJ_DIR)/main.o,$(OBJS))
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 clean:
-	rm -rf $(OBJ_DIR) $(BIN) bin/teste_avaliacao
+	rm -rf $(OBJ_DIR) $(BIN) $(TESTES)
 
 # Recompila automaticamente quando um .hpp muda
 -include $(DEPS)
