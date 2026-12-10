@@ -26,6 +26,10 @@ $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
 # Uso: make run INST=caminho/da/instancia.xml [ALFA=0.2] [SEMENTE=1]
+# Os valores padrão garantem que os dois argumentos sempre sejam passados, na ordem certa.
+ALFA    ?= 0.2
+SEMENTE ?= 1
+
 run: $(BIN)
 	./$(BIN) $(INST) $(ALFA) $(SEMENTE)
 

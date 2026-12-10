@@ -17,6 +17,10 @@ int main(int argc, char** argv) {
         Instancia I = carregarInstancia(argv[1]);
         double alpha = argc > 2 ? std::stod(argv[2]) : 0.2;
         unsigned semente = argc > 3 ? static_cast<unsigned>(std::stoul(argv[3])) : 1;
+        if (alpha < 0.0 || alpha > 1.0) {
+            std::cerr << "Erro: alpha deve estar entre 0 e 1 (recebi " << alpha << ")\n";
+            return 1;
+        }
 
         std::cout << I.nome << ": " << I.nProf << " professores, " << I.nTurmas
                   << " turmas, " << I.eventos.size() << " eventos\n"
